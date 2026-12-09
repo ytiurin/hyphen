@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.2]
+
+### Fixed
+
+- Fix break positions in exceptions with several hyphens
+
 ## [1.14.1]
+
+### Changed
 
 - Optimize patterns UMD code to reduce file size when processed with Terser compiler
 
@@ -268,7 +276,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First working version with 75 language patterns
 
-[unreleased]: https://github.com/ytiurin/hyphen/compare/v1.14.1...HEAD
+[unreleased]: https://github.com/ytiurin/hyphen/compare/v1.14.2...HEAD
+[v1.14.2]: https://github.com/ytiurin/hyphen/compare/v1.14.1...v1.14.2
 [v1.14.1]: https://github.com/ytiurin/hyphen/compare/v1.14.0...v1.14.1
 [v1.14.0]: https://github.com/ytiurin/hyphen/compare/v1.13.0...v1.14.0
 [v1.13.0]: https://github.com/ytiurin/hyphen/compare/v1.12.0...v1.13.0
