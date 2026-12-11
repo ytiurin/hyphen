@@ -4076,5 +4076,6 @@
     reformation: [3, 5, 7],
     retribution: [3, 5, 7],
     table: [2]
-  }
+  },
+  [2, 3] 
 ]);

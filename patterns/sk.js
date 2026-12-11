@@ -2340,5 +2340,6 @@
     metódy: [2, 4],
     nedostatkami: [2, 4, 8, 10],
     septembra: [3, 6]
-  }
+  },
+  [2, 3]
 ]);

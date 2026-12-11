@@ -40,9 +40,11 @@ function buildFiles(arr, destPathFactory, contentFactory, done) {
   }
 }
 
-const pathTo = (pathRoot => (...args) => join(pathRoot, ...args))(
-  resolve(__dirname, "..")
-);
+const pathTo = (
+  pathRoot =>
+  (...args) =>
+    join(pathRoot, ...args)
+)(resolve(__dirname, ".."));
 
 const tagFromFilename = filename => filename.substring(5, filename.length - 4);
 
@@ -89,16 +91,16 @@ buildFiles(
   readdirSync(pathTo(DIR_TEX)).filter(a => ~a.indexOf(".tex")),
   filename => pathTo(DIR_PATTERNS, tagFromFilename(filename) + ".js"),
   filename => {
-    let [patterns, hyphenation, input] = evalTex(
-      readFileSync(pathTo(DIR_TEX, filename), "utf8")
-    );
+    let texCode = readFileSync(pathTo(DIR_TEX, filename), "utf8");
+
+    let [patterns, hyphenation, input] = evalTex(texCode);
 
     if (input !== undefined) {
+      texCode = readFileSync(pathTo(DIR_TEX, input), "utf8");
+
       let hyphenation2;
 
-      [patterns, hyphenation2] = evalTex(
-        readFileSync(pathTo(DIR_TEX, input), "utf8")
-      );
+      [patterns, hyphenation2] = evalTex(texCode);
 
       if (hyphenation2) {
         hyphenation = (hyphenation || []).concat(hyphenation2);
@@ -108,6 +110,14 @@ buildFiles(
     [patterns, hyphenation] = purify(patterns, hyphenation);
 
     var [weightsTable, patternTrie] = createPatternTrie(patterns);
+
+    const [, minLeft, minRight] = (
+      /typesetting:\s*%\s*left:\s*(\d)\s*(?:#[^%]+)?%\s*right:\s*(\d)/m.exec(
+        texCode
+      ) ||
+      /generation:\s*%\s*left:\s*(\d)\s*%\s*right:\s*(\d)/m.exec(texCode) ||
+      []
+    ).map(v => parseInt(v));
 
     const resultCode =
       "[" +
@@ -120,6 +130,8 @@ buildFiles(
       JSON.stringify(patternTrie) +
       ", " +
       JSON.stringify(markersFromExceptionsDefinition(hyphenation)) +
+      ", " +
+      JSON.stringify(minLeft && minRight ? [minLeft, minRight] : []) +
       "]";
 
     return prettier.format(

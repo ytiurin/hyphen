@@ -474,5 +474,6 @@
     qualcun: [5],
     qualcunissime: [5, 6, 9, 11],
     qualcunmente: [5, 7, 10]
-  }
+  },
+  [2, 2]
 ]);

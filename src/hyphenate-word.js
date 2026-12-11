@@ -31,8 +31,16 @@ function createStringSlicer(str) {
   return [next, isFirstCharacter];
 }
 
-export function hyphenateWord(text, loweredText, levelsTable, patternTrie) {
+export function hyphenateWord(
+  text,
+  loweredText,
+  levelsTable,
+  patternTrie,
+  hyphenMinLeft,
+  hyphenMinRight
+) {
   var levels = new Array(text.length + 1),
+    maxLevelIndex = loweredText.length - hyphenMinRight,
     loweredText = ("." + loweredText + ".").split(""),
     wordSlice,
     letter,
@@ -89,17 +97,17 @@ export function hyphenateWord(text, loweredText, levelsTable, patternTrie) {
 
       patternLevels = levelsTable[patternLevelsIndex];
 
-      for (var k = 0; k < patternLevels.length; k++)
-        levels[patternEntityIndex + k] = Math.max(
-          patternLevels[k],
-          levels[patternEntityIndex + k]
-        );
+      for (var k = 0; k < patternLevels.length; k++) {
+        var levelIndex = patternEntityIndex + k;
+
+        if (levelIndex < hyphenMinLeft || levelIndex > maxLevelIndex) {
+          continue;
+        }
+
+        levels[levelIndex] = Math.max(patternLevels[k], levels[levelIndex]);
+      }
     }
   }
-
-  levels[0] = levels[1] = levels[levels.length - 1] = levels[
-    levels.length - 2
-  ] = 0;
 
   DEV: {
     console.log(

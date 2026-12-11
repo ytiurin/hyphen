@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added hyphenmins mechanism taking values from language patterns source
+- Added hyphenMinLeft and hyphenMinRight user options
+
 ## [1.14.2]
 
 ### Fixed

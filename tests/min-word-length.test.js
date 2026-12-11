@@ -4,7 +4,11 @@ const patterns = require("../patterns/en-us.js");
 let hyphenate;
 
 beforeAll(() => {
-  hyphenate = createHyphenator(patterns, { hyphenChar: "-" });
+  hyphenate = createHyphenator(patterns, {
+    hyphenChar: "-",
+    hyphenMinLeft: 1,
+    hyphenMinRight: 1
+  });
 });
 
 describe("Minimum word length hyphenation", () => {
