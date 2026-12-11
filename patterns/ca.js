@@ -923,5 +923,6 @@
     vosaltres: [3, 5],
     whisky: [4],
     whiskies: [4]
-  }
+  },
+  [2, 2]
 ]);

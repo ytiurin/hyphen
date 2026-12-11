@@ -8,9 +8,13 @@ let text =
 const require = createRequire(import.meta.url);
 
 const hy = createHyphenator(require("./en-us.cjs"), {
-  hyphenChar: "\u00AD",
+  hyphenChar: "-",
   exceptions: ["e-f-f-o-r-t", "tort-oise"],
+  hyphenMinLeft: 2,
+  hyphenMinRight: 3,
   debug: true
 });
 
-console.log(hy(text, { exceptions: ["e-ffort"] }));
+console.log(
+  hy(text, { exceptions: ["e-ffort"], hyphenMinLeft: 1, hyphenMinRight: 1 })
+);

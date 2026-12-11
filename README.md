@@ -114,6 +114,14 @@ Types definitions are created and maintained by [Krisztián Balla](https://githu
 
   A `Number` sets the minimum length of the word, intended for hyphenation. Default value is `5`.
 
+- **hyphenMinLeft**
+
+  A `Number` sets the minimum number of characters from the word left side, that should not be broken by hyphenation character. Default value is specific for every language pack.
+
+- **hyphenMinLeft**
+
+  A `Number` sets the minimum number of characters from the word right side, that should not be broken by hyphenation character. Default value is specific for every language pack.
+
 ### Example of using options
 
 ```javascript
@@ -712,8 +720,8 @@ Predefined `hyphenate` functions are set in every language pack.
 It is possible to use `hyphen` on older websites with [jsDelivr](https://www.jsdelivr.com/) network. Check the [package page](https://www.jsdelivr.com/package/npm/hyphen) on their website.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/hyphen@1.14.2/patterns/en-us.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/hyphen@1.14.2/hyphen.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hyphen@1.15.0/patterns/en-us.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hyphen@1.15.0/hyphen.min.js"></script>
 ```
 
 After the script is added on your page, use the `createHyphenator` to create a `hyphenate` function.

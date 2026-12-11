@@ -10,18 +10,20 @@ var SETTING_DEFAULT_ASYNC = false,
   SETTING_NAME_EXCEPTIONS = "exceptions",
   SETTING_NAME_HTML = "html",
   SETTING_NAME_HYPH_CHAR = "hyphenChar",
-  SETTING_NAME_MIN_WORD_LENGTH = "minWordLength";
+  SETTING_NAME_MIN_WORD_LENGTH = "minWordLength",
+  SETTING_NAME_HYPHEN_MIN_LEFT = "hyphenMinLeft",
+  SETTING_NAME_HYPHEN_MIN_RIGHT = "hyphenMinRight";
 
 var _global =
   typeof global === "object"
     ? global
     : typeof window === "object"
-    ? window
-    : typeof self === "object"
-    ? self
-    : typeof this === "object"
-    ? this
-    : {};
+      ? window
+      : typeof self === "object"
+        ? self
+        : typeof this === "object"
+          ? this
+          : {};
 
 function extend(target, source) {
   target = target || {};
@@ -70,7 +72,7 @@ export function createHyphenator(patternsDefinition, options) {
       SETTING_DEFAULT_ASYNC
     ),
     caches = {},
-    markersDict = {},
+    markersDict = patternsDefinition[2],
     exceptions = {},
     hyphenChar = keyOrDefault(
       options,
@@ -91,20 +93,26 @@ export function createHyphenator(patternsDefinition, options) {
       SETTING_NAME_EXCEPTIONS,
       SETTING_DEFAULT_EXCEPTIONS,
       validateArray
-    );
+    ),
+    hyphenMinLeft =
+      keyOrDefault(
+        options,
+        SETTING_NAME_HYPHEN_MIN_LEFT,
+        patternsDefinition[3][0]
+      ) >> 0,
+    hyphenMinRight =
+      keyOrDefault(
+        options,
+        SETTING_NAME_HYPHEN_MIN_RIGHT,
+        patternsDefinition[3][1]
+      ) >> 0;
 
   // Prepare cache
   var cacheKey = hyphenChar + minWordLength;
-  exceptions[cacheKey] = {};
-
-  if (patternsDefinition[2]) {
-    exceptions[cacheKey] = exceptionsFromMarkers(
-      patternsDefinition[2],
-      hyphenChar
-    );
-
-    markersDict = patternsDefinition[2];
-  }
+  exceptions[cacheKey] = exceptionsFromMarkers(
+    patternsDefinition[2],
+    hyphenChar
+  );
 
   if (userExceptions && userExceptions.length) {
     exceptions[cacheKey] = extend(
@@ -142,6 +150,11 @@ export function createHyphenator(patternsDefinition, options) {
         SETTING_DEFAULT_EXCEPTIONS,
         validateArray
       ),
+      localHyphenMinLeft =
+        keyOrDefault(options, SETTING_NAME_HYPHEN_MIN_LEFT, hyphenMinLeft) >> 0,
+      localHyphenMinRight =
+        keyOrDefault(options, SETTING_NAME_HYPHEN_MIN_RIGHT, hyphenMinRight) >>
+        0,
       cacheKey = localHyphenChar + localMinWordLength;
 
     if (!exceptions[cacheKey] && patternsDefinition[2]) {
@@ -176,7 +189,9 @@ export function createHyphenator(patternsDefinition, options) {
       localHyphenChar,
       skipHTML,
       localMinWordLength,
-      asyncMode
+      asyncMode,
+      localHyphenMinLeft,
+      localHyphenMinRight
     );
   };
 }

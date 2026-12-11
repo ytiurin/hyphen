@@ -4715,5 +4715,6 @@
     spealta: [],
     dtiomáintí: [5],
     thiomáintí: [5]
-  }
+  },
+  [2, 3]
 ]);

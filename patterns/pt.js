@@ -456,5 +456,6 @@
     ú: { o: 7 },
     "-": 1
   },
-  { hardware: [4], software: [4] }
+  { hardware: [4], software: [4] },
+  [2, 3]
 ]);

@@ -16,7 +16,9 @@ export function start(
   hyphenChar,
   skipHTML,
   minWordLength,
-  isAsync
+  isAsync,
+  hyphenMinLeft,
+  hyphenMinRight
 ) {
   function done() {
     DEV: allTime = new Date() - allTime;
@@ -73,7 +75,9 @@ export function start(
               fragments[1],
               loweredWord,
               levelsTable,
-              patterns
+              patterns,
+              hyphenMinLeft,
+              hyphenMinRight
             );
 
           cache[cacheKey] = insertChar(

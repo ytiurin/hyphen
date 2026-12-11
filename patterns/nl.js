@@ -9251,5 +9251,6 @@
     walste: [4],
     waterstaatsingenieur: [2, 5, 11, 13, 15, 17],
     waterstaatsingenieurs: [2, 5, 11, 13, 15, 17]
-  }
+  },
+  [2, 2]
 ]);

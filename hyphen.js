@@ -162,8 +162,16 @@
     }
     return [next, isFirstCharacter];
   }
-  function hyphenateWord(text, loweredText, levelsTable, patternTrie) {
+  function hyphenateWord(
+    text,
+    loweredText,
+    levelsTable,
+    patternTrie,
+    hyphenMinLeft,
+    hyphenMinRight
+  ) {
     var levels = new Array(text.length + 1),
+      maxLevelIndex = loweredText.length - hyphenMinRight,
       loweredText = ("." + loweredText + ".").split(""),
       wordSlice,
       letter,
@@ -209,18 +217,15 @@
           continue;
         }
         patternLevels = levelsTable[patternLevelsIndex];
-        for (var k = 0; k < patternLevels.length; k++)
-          levels[patternEntityIndex + k] = Math.max(
-            patternLevels[k],
-            levels[patternEntityIndex + k]
-          );
+        for (var k = 0; k < patternLevels.length; k++) {
+          var levelIndex = patternEntityIndex + k;
+          if (levelIndex < hyphenMinLeft || levelIndex > maxLevelIndex) {
+            continue;
+          }
+          levels[levelIndex] = Math.max(patternLevels[k], levels[levelIndex]);
+        }
       }
     }
-    levels[0] =
-      levels[1] =
-      levels[levels.length - 1] =
-      levels[levels.length - 2] =
-        0;
     return levelsToMarkers(levels);
   }
 
@@ -233,7 +238,9 @@
     hyphenChar,
     skipHTML,
     minWordLength,
-    isAsync
+    isAsync,
+    hyphenMinLeft,
+    hyphenMinRight
   ) {
     function done() {
       resolveNewText(newText);
@@ -264,7 +271,9 @@
                 fragments[1],
                 loweredWord,
                 levelsTable,
-                patterns
+                patterns,
+                hyphenMinLeft,
+                hyphenMinRight
               );
             cache[cacheKey] = insertChar(
               fragments[1],
@@ -303,6 +312,8 @@
   var SETTING_NAME_HTML = "html";
   var SETTING_NAME_HYPH_CHAR = "hyphenChar";
   var SETTING_NAME_MIN_WORD_LENGTH = "minWordLength";
+  var SETTING_NAME_HYPHEN_MIN_LEFT = "hyphenMinLeft";
+  var SETTING_NAME_HYPHEN_MIN_RIGHT = "hyphenMinRight";
   var _global =
     typeof global === "object"
       ? global
@@ -353,7 +364,7 @@
         SETTING_DEFAULT_ASYNC
       ),
       caches = {},
-      markersDict = {},
+      markersDict = patternsDefinition[2],
       exceptions = {},
       hyphenChar = keyOrDefault(
         options,
@@ -374,16 +385,24 @@
         SETTING_NAME_EXCEPTIONS,
         SETTING_DEFAULT_EXCEPTIONS,
         validateArray
-      );
+      ),
+      hyphenMinLeft =
+        keyOrDefault(
+          options,
+          SETTING_NAME_HYPHEN_MIN_LEFT,
+          patternsDefinition[3][0]
+        ) >> 0,
+      hyphenMinRight =
+        keyOrDefault(
+          options,
+          SETTING_NAME_HYPHEN_MIN_RIGHT,
+          patternsDefinition[3][1]
+        ) >> 0;
     var cacheKey = hyphenChar + minWordLength;
-    exceptions[cacheKey] = {};
-    if (patternsDefinition[2]) {
-      exceptions[cacheKey] = exceptionsFromMarkers(
-        patternsDefinition[2],
-        hyphenChar
-      );
-      markersDict = patternsDefinition[2];
-    }
+    exceptions[cacheKey] = exceptionsFromMarkers(
+      patternsDefinition[2],
+      hyphenChar
+    );
     if (userExceptions && userExceptions.length) {
       exceptions[cacheKey] = extend(
         exceptions[cacheKey],
@@ -416,6 +435,15 @@
           SETTING_DEFAULT_EXCEPTIONS,
           validateArray
         ),
+        localHyphenMinLeft =
+          keyOrDefault(options2, SETTING_NAME_HYPHEN_MIN_LEFT, hyphenMinLeft) >>
+          0,
+        localHyphenMinRight =
+          keyOrDefault(
+            options2,
+            SETTING_NAME_HYPHEN_MIN_RIGHT,
+            hyphenMinRight
+          ) >> 0,
         cacheKey2 = localHyphenChar + localMinWordLength;
       if (!exceptions[cacheKey2] && patternsDefinition[2]) {
         exceptions[cacheKey2] = exceptionsFromMarkers(
@@ -444,7 +472,9 @@
         localHyphenChar,
         skipHTML,
         localMinWordLength,
-        asyncMode
+        asyncMode,
+        localHyphenMinLeft,
+        localHyphenMinRight
       );
     };
   }
