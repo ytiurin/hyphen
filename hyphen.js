@@ -37,7 +37,7 @@
   }
 
   var isNotLetter = RegExp.prototype.test.bind(
-    /\s|(?![\'])[\!-\@\[-\`\{-\~\u2013-\u203C]/
+    /\s|(?![\'])[\!-\@\[-\`\{-\~\u00A1\u00AB\u00BB\u00BF\u2013-\u203C]/
   );
   function createHTMLVerifier() {
     var skip = false;
